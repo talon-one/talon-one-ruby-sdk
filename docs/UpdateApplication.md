@@ -17,6 +17,7 @@
 | **attributes_settings** | [**AttributesSettings**](AttributesSettings.md) |  | [optional] |
 | **sandbox** | **Boolean** | Indicates if this is a live or sandbox Application. | [optional] |
 | **enable_partial_discounts** | **Boolean** | Indicates if this Application supports partial discounts. | [optional] |
+| **enable_partial_discounts_for_cascading_discounts** | **Boolean** | Indicates whether the Application supports partial discounts when cascading discounts are enabled. Has no effect unless both &#x60;enablePartialDiscounts&#x60; and &#x60;enableCascadingDiscounts&#x60; are set to &#x60;true&#x60;.  | [optional] |
 | **default_discount_additional_cost_per_item_scope** | **String** | The default scope to apply &#x60;setDiscountPerItem&#x60; effects on if no scope was provided with the effect.  | [optional] |
 | **default_evaluation_group_id** | **Integer** | The ID of the default campaign evaluation group to which new campaigns will be added unless a different group is selected when creating the campaign. | [optional] |
 | **default_cart_item_filter_id** | **Integer** | The ID of the default Cart-Item-Filter for this application. | [optional] |
@@ -42,6 +43,7 @@ instance = TalonOne::UpdateApplication.new(
   attributes_settings: null,
   sandbox: true,
   enable_partial_discounts: false,
+  enable_partial_discounts_for_cascading_discounts: false,
   default_discount_additional_cost_per_item_scope: price,
   default_evaluation_group_id: 3,
   default_cart_item_filter_id: 3,

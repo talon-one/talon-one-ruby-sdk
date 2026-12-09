@@ -10,6 +10,7 @@
 | **operator** | **String** | An indicator of how the block compares its elements. |  |
 | **subledger** | **String** | The name of the subledger to check a customer&#39;s tier in. Can be empty if this block checks the loyalty program&#39;s main ledger instead of a subledger. A subledger can only be used when the loyalty program that the tier is in has subledgers enabled. To specify the main ledger, provide an empty string (\&quot;\&quot;). |  |
 | **tier** | [**TierBlockReference**](TierBlockReference.md) | The tier to check for. |  |
+| **program** | [**LoyaltyProgramBlockReference**](LoyaltyProgramBlockReference.md) | The loyalty program to which the the tier belongs. | [optional][readonly] |
 | **on_failure** | [**Array&lt;Block&gt;**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional] |
 
 ## Example
@@ -24,6 +25,7 @@ instance = TalonOne::CheckTierBlock.new(
   operator: member,
   subledger: ,
   tier: null,
+  program: null,
   on_failure: null
 )
 ```

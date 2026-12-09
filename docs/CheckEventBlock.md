@@ -1,28 +1,79 @@
 # TalonOne::CheckEventBlock
 
-## Properties
+## Class instance methods
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **id** | **String** | Unique identifier for this block. | [optional][readonly] |
-| **type** | **String** | Identifies the block variant and determines which additional properties are present in it. |  |
-| **tags** | **Array&lt;String&gt;** | Semantic labels attached to this block. | [optional][readonly] |
-| **event_type** | **String** | The event type to check against. |  |
-| **matchers** | [**Array&lt;Block&gt;**](Block.md) |  | [optional] |
-| **on_failure** | [**Array&lt;Block&gt;**](Block.md) | Promotion blocks evaluated when this block fails or returns false. | [optional] |
+### `openapi_one_of`
 
-## Example
+Returns the list of classes defined in oneOf.
+
+#### Example
 
 ```ruby
 require 'talon_one_sdk'
 
-instance = TalonOne::CheckEventBlock.new(
-  id: a1b2c3d4-e5f6-7890-abcd-ef1234567890,
-  type: null,
-  tags: null,
-  event_type: profileCreated,
-  matchers: null,
-  on_failure: null
-)
+TalonOne::CheckEventBlock.openapi_one_of
+# =>
+# [
+#   :'CheckEventBlockBase',
+#   :'Object'
+# ]
 ```
+
+### `openapi_discriminator_name`
+
+Returns the discriminator's property name.
+
+#### Example
+
+```ruby
+require 'talon_one_sdk'
+
+TalonOne::CheckEventBlock.openapi_discriminator_name
+# => :'operator'
+```
+
+### `openapi_discriminator_name`
+
+Returns the discriminator's mapping.
+
+#### Example
+
+```ruby
+require 'talon_one_sdk'
+
+TalonOne::CheckEventBlock.openapi_discriminator_mapping
+# =>
+# {
+#   :'connectedToSession' => :'ConnectedToSessionCheckEventBlock',
+#   :'ofType' => :'OfTypeCheckEventBlock'
+# }
+```
+
+### build
+
+Find the appropriate object from the `openapi_one_of` list and casts the data into it.
+
+#### Example
+
+```ruby
+require 'talon_one_sdk'
+
+TalonOne::CheckEventBlock.build(data)
+# => #<CheckEventBlockBase:0x00007fdd4aab02a0>
+
+TalonOne::CheckEventBlock.build(data_that_doesnt_match)
+# => nil
+```
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| **data** | **Mixed** | data to be matched against the list of oneOf items |
+
+#### Return type
+
+- `CheckEventBlockBase`
+- `Object`
+- `nil` (if no type matches)
 
