@@ -20,7 +20,7 @@ instance = TalonOne::StrikethroughTrigger.new(
   type: CATALOG_SYNC,
   triggered_at: 2020-06-10T09:05:27.993483Z,
   total_affected_items: 1500,
-  payload: {accountId&#x3D;1, catalogId&#x3D;10, catalogVersion&#x3D;10}
+  payload: {catalogId&#x3D;2, catalogVersion&#x3D;100}
 )
 ```
 

@@ -1,4 +1,4 @@
-# TalonOne::LoyaltyProgramBlockReference
+# TalonOne::AwardLoyaltyPointsBlock1Program
 
 ## Properties
 
@@ -13,7 +13,7 @@
 ```ruby
 require 'talon_one_sdk'
 
-instance = TalonOne::LoyaltyProgramBlockReference.new(
+instance = TalonOne::AwardLoyaltyPointsBlock1Program.new(
   id: 10,
   name: MainProgram,
   title: Main Loyalty Program

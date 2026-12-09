@@ -16,7 +16,7 @@ See our [migration guide](MIGRATION.md).
 Add this to the Gemfile:
 
 ```shell
-gem 'talon_one_sdk', '~> 26.25.0'
+gem 'talon_one_sdk', '~> 90.90.90'
 ```
 
 ### Build a gem
@@ -32,10 +32,10 @@ gem build talon_one_sdk.gemspec
 To install the gem locally:
 
 ```shell
-gem install ./talon_one_sdk-26.25.0.gem
+gem install ./talon_one_sdk-90.90.90.gem
 ```
 
-For development, run `gem install --dev ./talon_one_sdk-26.25.0.gem` to install the development dependencies.
+For development, run `gem install --dev ./talon_one_sdk-90.90.90.gem` to install the development dependencies.
 
 ### RubyGems
 
@@ -522,6 +522,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::AwardItemBlock](docs/AwardItemBlock.md)
 - [TalonOne::AwardLoyaltyPointsAllItemsTarget](docs/AwardLoyaltyPointsAllItemsTarget.md)
 - [TalonOne::AwardLoyaltyPointsBlock](docs/AwardLoyaltyPointsBlock.md)
+- [TalonOne::AwardLoyaltyPointsBlock1Program](docs/AwardLoyaltyPointsBlock1Program.md)
 - [TalonOne::AwardLoyaltyPointsBlock1Value](docs/AwardLoyaltyPointsBlock1Value.md)
 - [TalonOne::AwardLoyaltyPointsBundleTarget](docs/AwardLoyaltyPointsBundleTarget.md)
 - [TalonOne::AwardLoyaltyPointsCartTarget](docs/AwardLoyaltyPointsCartTarget.md)
@@ -626,14 +627,12 @@ Class | Method | HTTP request | Description
 - [TalonOne::CheckAchievementBlock](docs/CheckAchievementBlock.md)
 - [TalonOne::CheckAttributeBlock](docs/CheckAttributeBlock.md)
 - [TalonOne::CheckAttributeBlockBase](docs/CheckAttributeBlockBase.md)
-- [TalonOne::CheckAttributeBlockBase1End](docs/CheckAttributeBlockBase1End.md)
-- [TalonOne::CheckAttributeBlockBase1Start](docs/CheckAttributeBlockBase1Start.md)
 - [TalonOne::CheckAudienceBlock](docs/CheckAudienceBlock.md)
 - [TalonOne::CheckBudgetBlock](docs/CheckBudgetBlock.md)
 - [TalonOne::CheckCouponBlock](docs/CheckCouponBlock.md)
 - [TalonOne::CheckEventBlock](docs/CheckEventBlock.md)
-- [TalonOne::CheckEventBlockBase](docs/CheckEventBlockBase.md)
 - [TalonOne::CheckLoyaltyBalanceBlock](docs/CheckLoyaltyBalanceBlock.md)
+- [TalonOne::CheckLoyaltyBalanceBlock1Program](docs/CheckLoyaltyBalanceBlock1Program.md)
 - [TalonOne::CheckLoyaltyCardBlock](docs/CheckLoyaltyCardBlock.md)
 - [TalonOne::CheckReferralBlock](docs/CheckReferralBlock.md)
 - [TalonOne::CheckTierBlock](docs/CheckTierBlock.md)
@@ -642,7 +641,6 @@ Class | Method | HTTP request | Description
 - [TalonOne::CollectionItem](docs/CollectionItem.md)
 - [TalonOne::CollectionWithoutPayload](docs/CollectionWithoutPayload.md)
 - [TalonOne::ConfirmRisksRequest](docs/ConfirmRisksRequest.md)
-- [TalonOne::ConnectedToSessionCheckEventBlock](docs/ConnectedToSessionCheckEventBlock.md)
 - [TalonOne::Coupon](docs/Coupon.md)
 - [TalonOne::CouponCodeExpiringNotification](docs/CouponCodeExpiringNotification.md)
 - [TalonOne::CouponCodeExpiringNotificationData](docs/CouponCodeExpiringNotificationData.md)
@@ -970,8 +968,6 @@ Class | Method | HTTP request | Description
 - [TalonOne::ListCatalogItems200Response](docs/ListCatalogItems200Response.md)
 - [TalonOne::ListCheckAttributeBlock](docs/ListCheckAttributeBlock.md)
 - [TalonOne::ListExperiments200Response](docs/ListExperiments200Response.md)
-- [TalonOne::ListExportJobLogs](docs/ListExportJobLogs.md)
-- [TalonOne::ListExportJobs](docs/ListExportJobs.md)
 - [TalonOne::ListGiveawaysPool200Response](docs/ListGiveawaysPool200Response.md)
 - [TalonOne::ListStores200Response](docs/ListStores200Response.md)
 - [TalonOne::ListWithCountCheckAttributeBlock](docs/ListWithCountCheckAttributeBlock.md)
@@ -1016,7 +1012,6 @@ Class | Method | HTTP request | Description
 - [TalonOne::LoyaltyPointsPendingToActiveNotificationPolicy](docs/LoyaltyPointsPendingToActiveNotificationPolicy.md)
 - [TalonOne::LoyaltyProgram](docs/LoyaltyProgram.md)
 - [TalonOne::LoyaltyProgramBalance](docs/LoyaltyProgramBalance.md)
-- [TalonOne::LoyaltyProgramBlockReference](docs/LoyaltyProgramBlockReference.md)
 - [TalonOne::LoyaltyProgramEntity](docs/LoyaltyProgramEntity.md)
 - [TalonOne::LoyaltyProgramLedgers](docs/LoyaltyProgramLedgers.md)
 - [TalonOne::LoyaltyProgramTransaction](docs/LoyaltyProgramTransaction.md)
@@ -1037,7 +1032,6 @@ Class | Method | HTTP request | Description
 - [TalonOne::ManagementKey](docs/ManagementKey.md)
 - [TalonOne::ManagerConfig](docs/ManagerConfig.md)
 - [TalonOne::MapSelectorStep](docs/MapSelectorStep.md)
-- [TalonOne::MaskedTime](docs/MaskedTime.md)
 - [TalonOne::MessageLogEntries](docs/MessageLogEntries.md)
 - [TalonOne::MessageLogEntry](docs/MessageLogEntry.md)
 - [TalonOne::MessageLogRequest](docs/MessageLogRequest.md)
@@ -1134,7 +1128,6 @@ Class | Method | HTTP request | Description
 - [TalonOne::Notification](docs/Notification.md)
 - [TalonOne::NotificationActivation](docs/NotificationActivation.md)
 - [TalonOne::NotificationListItem](docs/NotificationListItem.md)
-- [TalonOne::OfTypeCheckEventBlock](docs/OfTypeCheckEventBlock.md)
 - [TalonOne::OktaEvent](docs/OktaEvent.md)
 - [TalonOne::OktaEventPayload](docs/OktaEventPayload.md)
 - [TalonOne::OktaEventPayloadData](docs/OktaEventPayloadData.md)
@@ -1189,6 +1182,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::ProjectedTier](docs/ProjectedTier.md)
 - [TalonOne::PromoteExperiment](docs/PromoteExperiment.md)
 - [TalonOne::RedeemLoyaltyPointsBlock](docs/RedeemLoyaltyPointsBlock.md)
+- [TalonOne::RedeemLoyaltyPointsBlock1Program](docs/RedeemLoyaltyPointsBlock1Program.md)
 - [TalonOne::RedeemLoyaltyPointsBlock1Value](docs/RedeemLoyaltyPointsBlock1Value.md)
 - [TalonOne::RedeemReferralEffectProps](docs/RedeemReferralEffectProps.md)
 - [TalonOne::RedeemableCoupon](docs/RedeemableCoupon.md)
@@ -1387,8 +1381,10 @@ Class | Method | HTTP request | Description
 - [TalonOne::UpdateLoyaltyCard](docs/UpdateLoyaltyCard.md)
 - [TalonOne::UpdateLoyaltyCardRequest](docs/UpdateLoyaltyCardRequest.md)
 - [TalonOne::UpdateLoyaltyPointsExpiryBlock](docs/UpdateLoyaltyPointsExpiryBlock.md)
+- [TalonOne::UpdateLoyaltyPointsExpiryBlock1Program](docs/UpdateLoyaltyPointsExpiryBlock1Program.md)
 - [TalonOne::UpdateLoyaltyProgram](docs/UpdateLoyaltyProgram.md)
 - [TalonOne::UpdateLoyaltyProgramMembershipBlock](docs/UpdateLoyaltyProgramMembershipBlock.md)
+- [TalonOne::UpdateLoyaltyProgramMembershipBlock1Program](docs/UpdateLoyaltyProgramMembershipBlock1Program.md)
 - [TalonOne::UpdateLoyaltyProgramTier](docs/UpdateLoyaltyProgramTier.md)
 - [TalonOne::UpdatePicklist](docs/UpdatePicklist.md)
 - [TalonOne::UpdatePriceType](docs/UpdatePriceType.md)
@@ -1420,8 +1416,6 @@ Class | Method | HTTP request | Description
 - [TalonOne::WebhookWithOutgoingIntegrationDetails](docs/WebhookWithOutgoingIntegrationDetails.md)
 - [TalonOne::WillAwardGiveawayEffectProps](docs/WillAwardGiveawayEffectProps.md)
 - [TalonOne::WithinCheckAttributeBlock](docs/WithinCheckAttributeBlock.md)
-- [TalonOne::WithinCheckAttributeBlock1End](docs/WithinCheckAttributeBlock1End.md)
-- [TalonOne::WithinCheckAttributeBlock1Start](docs/WithinCheckAttributeBlock1Start.md)
 
 ## Authorization
 

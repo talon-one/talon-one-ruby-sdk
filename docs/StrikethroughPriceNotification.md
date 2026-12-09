@@ -27,7 +27,7 @@ instance = TalonOne::StrikethroughPriceNotification.new(
   total_batches: 10,
   trigger: null,
   changed_items: null,
-  notification_type: StrikethroughPrice,
+  notification_type: null,
   sent_at: null
 )
 ```
