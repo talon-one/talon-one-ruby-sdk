@@ -20,11 +20,6 @@
 | **details** | **String** | More details about the failure. | [optional] |
 | **evaluation_group_id** | **Integer** | The ID of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). | [optional] |
 | **evaluation_group_mode** | **String** | The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation). | [optional] |
-| **budget_action** | **String** | The limitable action of the budget limit that was reached. | [optional] |
-| **budget_limit** | **Float** | The configured budget limit that was reached. | [optional] |
-| **budget_counter** | **Float** | The value of the budget counter at the time the limit was reached. | [optional] |
-| **budget_delta** | **Float** | The value that the budget counter was about to be increased by when the budget limit was reached. Adding this value to &#x60;budgetCounter&#x60; will exceed &#x60;budgetLimit&#x60;. | [optional] |
-| **budget_entities** | **Array&lt;String&gt;** | The entities that the reached budget limit applies to. | [optional] |
 
 ## Example
 
@@ -47,12 +42,7 @@ instance = TalonOne::RuleFailureReason.new(
   effect_index: null,
   details: null,
   evaluation_group_id: 3,
-  evaluation_group_mode: stackable,
-  budget_action: setDiscount,
-  budget_limit: 10000,
-  budget_counter: 9000,
-  budget_delta: 2000,
-  budget_entities: [Campaign, Profile]
+  evaluation_group_mode: stackable
 )
 ```
 

@@ -11,6 +11,7 @@
 | **timezone** | **String** | A string containing an IANA timezone descriptor. | [optional][default to &#39;UTC&#39;] |
 | **enabled** | **Boolean** | Whether the export job is enabled. | [optional][default to false] |
 | **allow_concurrent_runs** | **Boolean** | Whether to allow concurrent runs of the job. | [optional][default to false] |
+| **override_filename** | **String** | Filename that replaces the generated export filename, without extension. | [optional] |
 
 ## Example
 
@@ -24,7 +25,8 @@ instance = TalonOne::NewExportJob.new(
   cron_schedule: 0 3 * * *,
   timezone: Europe/Berlin,
   enabled: true,
-  allow_concurrent_runs: null
+  allow_concurrent_runs: null,
+  override_filename: acme-exports
 )
 ```
 
