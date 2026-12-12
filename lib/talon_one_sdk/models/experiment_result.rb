@@ -17,6 +17,7 @@ module TalonOne
   class ExperimentResult < ApiModelBase
     attr_accessor :variants
 
+    # **Deprecated.** Use the `confidence` property of each `ExperimentVariantResult` instead. Still returned for backwards compatibility, but only contains the confidence of the variant with `order: 1` relative to the baseline variant (`order: 0`). Confidence for any other variants is not included.
     attr_accessor :confidence
 
     attr_accessor :experiment_id

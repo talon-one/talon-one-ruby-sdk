@@ -16,7 +16,7 @@ See our [migration guide](MIGRATION.md).
 Add this to the Gemfile:
 
 ```shell
-gem 'talon_one_sdk', '~> 26.25.0'
+gem 'talon_one_sdk', '~> 97.97.186'
 ```
 
 ### Build a gem
@@ -32,10 +32,10 @@ gem build talon_one_sdk.gemspec
 To install the gem locally:
 
 ```shell
-gem install ./talon_one_sdk-26.25.0.gem
+gem install ./talon_one_sdk-97.97.186.gem
 ```
 
-For development, run `gem install --dev ./talon_one_sdk-26.25.0.gem` to install the development dependencies.
+For development, run `gem install --dev ./talon_one_sdk-97.97.186.gem` to install the development dependencies.
 
 ### RubyGems
 
@@ -803,6 +803,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::ExperimentSegmentInsights](docs/ExperimentSegmentInsights.md)
 - [TalonOne::ExperimentVariant](docs/ExperimentVariant.md)
 - [TalonOne::ExperimentVariantAllocation](docs/ExperimentVariantAllocation.md)
+- [TalonOne::ExperimentVariantConfidence](docs/ExperimentVariantConfidence.md)
 - [TalonOne::ExperimentVariantResult](docs/ExperimentVariantResult.md)
 - [TalonOne::ExperimentVariantResultConfidence](docs/ExperimentVariantResultConfidence.md)
 - [TalonOne::ExperimentVerdict](docs/ExperimentVerdict.md)
