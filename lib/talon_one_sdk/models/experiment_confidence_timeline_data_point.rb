@@ -18,13 +18,18 @@ module TalonOne
     # The date-time this data point represents.
     attr_accessor :date
 
+    # **Deprecated.** Use `variantConfidences` instead. Still returned for backwards compatibility, but only covers the baseline variant and the first test variant. Confidence for any other variants is not included.
     attr_accessor :confidence
+
+    # Per-variant confidence relative to the baseline variant (`order: 0`), with one entry per test variant. Empty until there is sufficient data for all test variants.
+    attr_accessor :variant_confidences
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'date' => :'date',
-        :'confidence' => :'confidence'
+        :'confidence' => :'confidence',
+        :'variant_confidences' => :'variantConfidences'
       }
     end
 
@@ -42,7 +47,8 @@ module TalonOne
     def self.openapi_types
       {
         :'date' => :'Time',
-        :'confidence' => :'ExperimentVariantResultConfidence'
+        :'confidence' => :'ExperimentVariantResultConfidence',
+        :'variant_confidences' => :'Array<ExperimentVariantConfidence>'
       }
     end
 
@@ -88,6 +94,12 @@ module TalonOne
         self.confidence = attributes[:'confidence']
       else
         self.confidence = nil
+      end
+
+      if attributes.key?(:'variant_confidences')
+        if (value = attributes[:'variant_confidences']).is_a?(Array)
+          self.variant_confidences = value
+        end
       end
     end
 
@@ -142,7 +154,8 @@ module TalonOne
       return true if self.equal?(o)
       self.class == o.class &&
           date == o.date &&
-          confidence == o.confidence
+          confidence == o.confidence &&
+          variant_confidences == o.variant_confidences
     end
 
     # @see the `==` method
@@ -154,7 +167,7 @@ module TalonOne
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [date, confidence].hash
+      [date, confidence, variant_confidences].hash
     end
 
     # Builds the object from hash

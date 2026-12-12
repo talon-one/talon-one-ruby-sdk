@@ -11,5 +11,5 @@ Generator version: 7.28.0
 =end
 
 module TalonOne
-  VERSION = '26.25.0'
+  VERSION = '97.97.186'
 end

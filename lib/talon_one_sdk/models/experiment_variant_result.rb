@@ -24,8 +24,14 @@ module TalonOne
     # The weight of the variant.
     attr_accessor :variant_weight
 
+    # The position of this variant in the experiment. The variant with `order: 0` is the baseline (primary) variant.
+    attr_accessor :order
+
     # Calculated flag if the variant is the winner.
     attr_accessor :is_winner
+
+    # The statistical confidence of this variant's performance relative to the baseline variant (`order: 0`). Absent for the baseline variant itself.
+    attr_accessor :confidence
 
     # The total, pre-discount value of all items purchased in a customer session.
     attr_accessor :total_revenue
@@ -36,10 +42,10 @@ module TalonOne
     # The number of items from sessions divided by the number of sessions.
     attr_accessor :avg_items_per_session
 
-    # The average customer session value, calculated by dividing the revenue value by the number of sessions.
+    # The gross average order value (AOV), calculated by dividing the revenue value by the number of sessions.
     attr_accessor :avg_session_value
 
-    # The average customer session value, calculated by dividing the revenue value by the number of sessions.
+    # The net average order value (AOV), calculated by dividing the discounted revenue value by the number of sessions.
     attr_accessor :avg_discounted_session_value
 
     # The total value of discounts given for cart items in sessions.
@@ -54,7 +60,9 @@ module TalonOne
         :'variant_id' => :'variantId',
         :'variant_name' => :'variantName',
         :'variant_weight' => :'variantWeight',
+        :'order' => :'order',
         :'is_winner' => :'isWinner',
+        :'confidence' => :'confidence',
         :'total_revenue' => :'totalRevenue',
         :'sessions_count' => :'sessionsCount',
         :'avg_items_per_session' => :'avgItemsPerSession',
@@ -81,7 +89,9 @@ module TalonOne
         :'variant_id' => :'Integer',
         :'variant_name' => :'String',
         :'variant_weight' => :'Integer',
+        :'order' => :'Integer',
         :'is_winner' => :'Boolean',
+        :'confidence' => :'ExperimentVariantResultConfidence',
         :'total_revenue' => :'Float',
         :'sessions_count' => :'Float',
         :'avg_items_per_session' => :'Float',
@@ -136,8 +146,16 @@ module TalonOne
         self.variant_weight = attributes[:'variant_weight']
       end
 
+      if attributes.key?(:'order')
+        self.order = attributes[:'order']
+      end
+
       if attributes.key?(:'is_winner')
         self.is_winner = attributes[:'is_winner']
+      end
+
+      if attributes.key?(:'confidence')
+        self.confidence = attributes[:'confidence']
       end
 
       if attributes.key?(:'total_revenue')
@@ -174,6 +192,10 @@ module TalonOne
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if !@order.nil? && @order < 0
+        invalid_properties.push('invalid value for "order", must be greater than or equal to 0.')
+      end
+
       invalid_properties
     end
 
@@ -181,7 +203,22 @@ module TalonOne
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if !@order.nil? && @order < 0
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] order Value to be assigned
+    def order=(order)
+      if order.nil?
+        fail ArgumentError, 'order cannot be nil'
+      end
+
+      if order < 0
+        fail ArgumentError, 'invalid value for "order", must be greater than or equal to 0.'
+      end
+
+      @order = order
     end
 
     # Checks equality by comparing each attribute.
@@ -192,7 +229,9 @@ module TalonOne
           variant_id == o.variant_id &&
           variant_name == o.variant_name &&
           variant_weight == o.variant_weight &&
+          order == o.order &&
           is_winner == o.is_winner &&
+          confidence == o.confidence &&
           total_revenue == o.total_revenue &&
           sessions_count == o.sessions_count &&
           avg_items_per_session == o.avg_items_per_session &&
@@ -211,7 +250,7 @@ module TalonOne
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [variant_id, variant_name, variant_weight, is_winner, total_revenue, sessions_count, avg_items_per_session, avg_session_value, avg_discounted_session_value, total_discounts, coupons_count].hash
+      [variant_id, variant_name, variant_weight, order, is_winner, confidence, total_revenue, sessions_count, avg_items_per_session, avg_session_value, avg_discounted_session_value, total_discounts, coupons_count].hash
     end
 
     # Builds the object from hash
