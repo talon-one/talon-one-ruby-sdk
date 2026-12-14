@@ -569,8 +569,8 @@ docs/ListGiveawaysPool200Response.md
 docs/ListStores200Response.md
 docs/ListWithCountCheckAttributeBlock.md
 docs/LocationCheckAttributeBlock.md
-docs/LocationCheckAttributeBlock1Values.md
-docs/LocationCheckAttributeBlock1ValuesOneOfInner.md
+docs/LocationCheckAttributeBlockValues.md
+docs/LocationCheckAttributeBlockValuesOneOfInner.md
 docs/LoginParams.md
 docs/Loyalty.md
 docs/LoyaltyAddedDeductedPointsBalancesNotification.md
@@ -1014,8 +1014,8 @@ docs/WebhookBlockReference.md
 docs/WebhookWithOutgoingIntegrationDetails.md
 docs/WillAwardGiveawayEffectProps.md
 docs/WithinCheckAttributeBlock.md
-docs/WithinCheckAttributeBlock1End.md
-docs/WithinCheckAttributeBlock1Start.md
+docs/WithinCheckAttributeBlockEnd.md
+docs/WithinCheckAttributeBlockStart.md
 git_push.sh
 lib/talon_one_sdk.rb
 lib/talon_one_sdk/api/integration_api.rb
@@ -1575,8 +1575,8 @@ lib/talon_one_sdk/models/list_giveaways_pool200_response.rb
 lib/talon_one_sdk/models/list_stores200_response.rb
 lib/talon_one_sdk/models/list_with_count_check_attribute_block.rb
 lib/talon_one_sdk/models/location_check_attribute_block.rb
-lib/talon_one_sdk/models/location_check_attribute_block1_values.rb
-lib/talon_one_sdk/models/location_check_attribute_block1_values_one_of_inner.rb
+lib/talon_one_sdk/models/location_check_attribute_block_values.rb
+lib/talon_one_sdk/models/location_check_attribute_block_values_one_of_inner.rb
 lib/talon_one_sdk/models/login_params.rb
 lib/talon_one_sdk/models/loyalty.rb
 lib/talon_one_sdk/models/loyalty_added_deducted_points_balances_notification.rb
@@ -2019,8 +2019,8 @@ lib/talon_one_sdk/models/webhook_block_reference.rb
 lib/talon_one_sdk/models/webhook_with_outgoing_integration_details.rb
 lib/talon_one_sdk/models/will_award_giveaway_effect_props.rb
 lib/talon_one_sdk/models/within_check_attribute_block.rb
-lib/talon_one_sdk/models/within_check_attribute_block1_end.rb
-lib/talon_one_sdk/models/within_check_attribute_block1_start.rb
+lib/talon_one_sdk/models/within_check_attribute_block_end.rb
+lib/talon_one_sdk/models/within_check_attribute_block_start.rb
 lib/talon_one_sdk/version.rb
 spec/api/integration_api_spec.rb
 spec/api/management_api_spec.rb
@@ -2574,9 +2574,9 @@ spec/models/list_export_jobs_spec.rb
 spec/models/list_giveaways_pool200_response_spec.rb
 spec/models/list_stores200_response_spec.rb
 spec/models/list_with_count_check_attribute_block_spec.rb
-spec/models/location_check_attribute_block1_values_one_of_inner_spec.rb
-spec/models/location_check_attribute_block1_values_spec.rb
 spec/models/location_check_attribute_block_spec.rb
+spec/models/location_check_attribute_block_values_one_of_inner_spec.rb
+spec/models/location_check_attribute_block_values_spec.rb
 spec/models/login_params_spec.rb
 spec/models/loyalty_added_deducted_points_balances_notification_policy_spec.rb
 spec/models/loyalty_added_deducted_points_balances_notification_spec.rb
@@ -3018,8 +3018,8 @@ spec/models/webhook_block_reference_spec.rb
 spec/models/webhook_spec.rb
 spec/models/webhook_with_outgoing_integration_details_spec.rb
 spec/models/will_award_giveaway_effect_props_spec.rb
-spec/models/within_check_attribute_block1_end_spec.rb
-spec/models/within_check_attribute_block1_start_spec.rb
+spec/models/within_check_attribute_block_end_spec.rb
 spec/models/within_check_attribute_block_spec.rb
+spec/models/within_check_attribute_block_start_spec.rb
 spec/spec_helper.rb
 talon_one_sdk.gemspec

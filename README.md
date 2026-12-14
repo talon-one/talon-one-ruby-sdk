@@ -16,7 +16,7 @@ See our [migration guide](MIGRATION.md).
 Add this to the Gemfile:
 
 ```shell
-gem 'talon_one_sdk', '~> 26.25.0'
+gem 'talon_one_sdk', '~> 97.97.186'
 ```
 
 ### Build a gem
@@ -32,10 +32,10 @@ gem build talon_one_sdk.gemspec
 To install the gem locally:
 
 ```shell
-gem install ./talon_one_sdk-26.25.0.gem
+gem install ./talon_one_sdk-97.97.186.gem
 ```
 
-For development, run `gem install --dev ./talon_one_sdk-26.25.0.gem` to install the development dependencies.
+For development, run `gem install --dev ./talon_one_sdk-97.97.186.gem` to install the development dependencies.
 
 ### RubyGems
 
@@ -976,8 +976,8 @@ Class | Method | HTTP request | Description
 - [TalonOne::ListStores200Response](docs/ListStores200Response.md)
 - [TalonOne::ListWithCountCheckAttributeBlock](docs/ListWithCountCheckAttributeBlock.md)
 - [TalonOne::LocationCheckAttributeBlock](docs/LocationCheckAttributeBlock.md)
-- [TalonOne::LocationCheckAttributeBlock1Values](docs/LocationCheckAttributeBlock1Values.md)
-- [TalonOne::LocationCheckAttributeBlock1ValuesOneOfInner](docs/LocationCheckAttributeBlock1ValuesOneOfInner.md)
+- [TalonOne::LocationCheckAttributeBlockValues](docs/LocationCheckAttributeBlockValues.md)
+- [TalonOne::LocationCheckAttributeBlockValuesOneOfInner](docs/LocationCheckAttributeBlockValuesOneOfInner.md)
 - [TalonOne::LoginParams](docs/LoginParams.md)
 - [TalonOne::Loyalty](docs/Loyalty.md)
 - [TalonOne::LoyaltyAddedDeductedPointsBalancesNotification](docs/LoyaltyAddedDeductedPointsBalancesNotification.md)
@@ -1420,8 +1420,8 @@ Class | Method | HTTP request | Description
 - [TalonOne::WebhookWithOutgoingIntegrationDetails](docs/WebhookWithOutgoingIntegrationDetails.md)
 - [TalonOne::WillAwardGiveawayEffectProps](docs/WillAwardGiveawayEffectProps.md)
 - [TalonOne::WithinCheckAttributeBlock](docs/WithinCheckAttributeBlock.md)
-- [TalonOne::WithinCheckAttributeBlock1End](docs/WithinCheckAttributeBlock1End.md)
-- [TalonOne::WithinCheckAttributeBlock1Start](docs/WithinCheckAttributeBlock1Start.md)
+- [TalonOne::WithinCheckAttributeBlockEnd](docs/WithinCheckAttributeBlockEnd.md)
+- [TalonOne::WithinCheckAttributeBlockStart](docs/WithinCheckAttributeBlockStart.md)
 
 ## Authorization
 

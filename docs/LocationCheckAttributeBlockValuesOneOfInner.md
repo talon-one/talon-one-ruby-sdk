@@ -1,4 +1,4 @@
-# TalonOne::LocationCheckAttributeBlock1ValuesOneOfInner
+# TalonOne::LocationCheckAttributeBlockValuesOneOfInner
 
 ## Properties
 
@@ -12,7 +12,7 @@
 ```ruby
 require 'talon_one_sdk'
 
-instance = TalonOne::LocationCheckAttributeBlock1ValuesOneOfInner.new(
+instance = TalonOne::LocationCheckAttributeBlockValuesOneOfInner.new(
   name: Berlin district,
   geometry: null
 )

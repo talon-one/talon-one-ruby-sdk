@@ -1,4 +1,4 @@
-# TalonOne::LocationCheckAttributeBlock1Values
+# TalonOne::LocationCheckAttributeBlockValues
 
 ## Class instance methods
 
@@ -11,10 +11,10 @@ Returns the list of classes defined in oneOf.
 ```ruby
 require 'talon_one_sdk'
 
-TalonOne::LocationCheckAttributeBlock1Values.openapi_one_of
+TalonOne::LocationCheckAttributeBlockValues.openapi_one_of
 # =>
 # [
-#   :'Array<LocationCheckAttributeBlock1ValuesOneOfInner>',
+#   :'Array<LocationCheckAttributeBlockValuesOneOfInner>',
 #   :'String'
 # ]
 ```
@@ -28,10 +28,10 @@ Find the appropriate object from the `openapi_one_of` list and casts the data in
 ```ruby
 require 'talon_one_sdk'
 
-TalonOne::LocationCheckAttributeBlock1Values.build(data)
-# => #<Array<LocationCheckAttributeBlock1ValuesOneOfInner>:0x00007fdd4aab02a0>
+TalonOne::LocationCheckAttributeBlockValues.build(data)
+# => #<Array<LocationCheckAttributeBlockValuesOneOfInner>:0x00007fdd4aab02a0>
 
-TalonOne::LocationCheckAttributeBlock1Values.build(data_that_doesnt_match)
+TalonOne::LocationCheckAttributeBlockValues.build(data_that_doesnt_match)
 # => nil
 ```
 
@@ -43,7 +43,7 @@ TalonOne::LocationCheckAttributeBlock1Values.build(data_that_doesnt_match)
 
 #### Return type
 
-- `Array<LocationCheckAttributeBlock1ValuesOneOfInner>`
+- `Array<LocationCheckAttributeBlockValuesOneOfInner>`
 - `String`
 - `nil` (if no type matches)
 

@@ -14,13 +14,8 @@ require 'talon_one_sdk'
 TalonOne::CheckAttributeBlock.openapi_one_of
 # =>
 # [
-#   :'BetweenCheckAttributeBlock',
-#   :'ListCheckAttributeBlock',
-#   :'ListWithCountCheckAttributeBlock',
-#   :'LocationCheckAttributeBlock',
-#   :'ScalarCheckAttributeBlock',
-#   :'UnaryCheckAttributeBlock',
-#   :'WithinCheckAttributeBlock'
+#   :'CheckAttributeBlockBase',
+#   :'Object'
 # ]
 ```
 
@@ -95,7 +90,7 @@ Find the appropriate object from the `openapi_one_of` list and casts the data in
 require 'talon_one_sdk'
 
 TalonOne::CheckAttributeBlock.build(data)
-# => #<BetweenCheckAttributeBlock:0x00007fdd4aab02a0>
+# => #<CheckAttributeBlockBase:0x00007fdd4aab02a0>
 
 TalonOne::CheckAttributeBlock.build(data_that_doesnt_match)
 # => nil
@@ -109,12 +104,7 @@ TalonOne::CheckAttributeBlock.build(data_that_doesnt_match)
 
 #### Return type
 
-- `BetweenCheckAttributeBlock`
-- `ListCheckAttributeBlock`
-- `ListWithCountCheckAttributeBlock`
-- `LocationCheckAttributeBlock`
-- `ScalarCheckAttributeBlock`
-- `UnaryCheckAttributeBlock`
-- `WithinCheckAttributeBlock`
+- `CheckAttributeBlockBase`
+- `Object`
 - `nil` (if no type matches)
 

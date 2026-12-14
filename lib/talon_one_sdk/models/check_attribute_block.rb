@@ -19,13 +19,8 @@ module TalonOne
       # List of class defined in oneOf (OpenAPI v3)
       def openapi_one_of
         [
-          :'BetweenCheckAttributeBlock',
-          :'ListCheckAttributeBlock',
-          :'ListWithCountCheckAttributeBlock',
-          :'LocationCheckAttributeBlock',
-          :'ScalarCheckAttributeBlock',
-          :'UnaryCheckAttributeBlock',
-          :'WithinCheckAttributeBlock'
+          :'CheckAttributeBlockBase',
+          :'Object'
         ]
       end
 

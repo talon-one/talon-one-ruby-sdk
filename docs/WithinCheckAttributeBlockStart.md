@@ -1,4 +1,4 @@
-# TalonOne::WithinCheckAttributeBlock1End
+# TalonOne::WithinCheckAttributeBlockStart
 
 ## Properties
 
@@ -12,7 +12,7 @@
 ```ruby
 require 'talon_one_sdk'
 
-instance = TalonOne::WithinCheckAttributeBlock1End.new(
+instance = TalonOne::WithinCheckAttributeBlockStart.new(
   time: 2024-05-01T00:00:00Z,
   components: [year, month, day]
 )
