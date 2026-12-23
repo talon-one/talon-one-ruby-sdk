@@ -1,24 +1,82 @@
 # TalonOne::ExportJobDestination
 
-## Properties
+## Class instance methods
 
-| Name | Type | Description | Notes |
-| ---- | ---- | ----------- | ----- |
-| **type** | **String** | Destination type can be Google Cloud Storage (gcs) or file. |  |
-| **compression** | **String** | Compression applied to the exported file. | [optional][default to &#39;none&#39;] |
-| **path** | **String** | Directory on the exporter host where the file is written. Required for file destinations; must be omitted for gcs. | [optional] |
-| **bucket** | **String** | GCS bucket name for storage. Absent for file. | [optional] |
+### `openapi_one_of`
 
-## Example
+Returns the list of classes defined in oneOf.
+
+#### Example
 
 ```ruby
 require 'talon_one_sdk'
 
-instance = TalonOne::ExportJobDestination.new(
-  type: gcs,
-  compression: gzip,
-  path: exports/loyalty,
-  bucket: acme-exports
-)
+TalonOne::ExportJobDestination.openapi_one_of
+# =>
+# [
+#   :'ExportJobDestinationFile',
+#   :'ExportJobDestinationGCS',
+#   :'ExportJobDestinationS3'
+# ]
 ```
+
+### `openapi_discriminator_name`
+
+Returns the discriminator's property name.
+
+#### Example
+
+```ruby
+require 'talon_one_sdk'
+
+TalonOne::ExportJobDestination.openapi_discriminator_name
+# => :'type'
+```
+
+### `openapi_discriminator_name`
+
+Returns the discriminator's mapping.
+
+#### Example
+
+```ruby
+require 'talon_one_sdk'
+
+TalonOne::ExportJobDestination.openapi_discriminator_mapping
+# =>
+# {
+#   :'file' => :'ExportJobDestinationFile',
+#   :'gcs' => :'ExportJobDestinationGCS',
+#   :'s3' => :'ExportJobDestinationS3'
+# }
+```
+
+### build
+
+Find the appropriate object from the `openapi_one_of` list and casts the data into it.
+
+#### Example
+
+```ruby
+require 'talon_one_sdk'
+
+TalonOne::ExportJobDestination.build(data)
+# => #<ExportJobDestinationFile:0x00007fdd4aab02a0>
+
+TalonOne::ExportJobDestination.build(data_that_doesnt_match)
+# => nil
+```
+
+#### Parameters
+
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| **data** | **Mixed** | data to be matched against the list of oneOf items |
+
+#### Return type
+
+- `ExportJobDestinationFile`
+- `ExportJobDestinationGCS`
+- `ExportJobDestinationS3`
+- `nil` (if no type matches)
 

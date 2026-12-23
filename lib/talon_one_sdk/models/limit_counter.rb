@@ -27,7 +27,7 @@ module TalonOne
     # Unique ID for this entity.
     attr_accessor :id
 
-    # The limitable action of the limit counter.
+    # The limitable action of the limit counter. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect` 
     attr_accessor :action
 
     # The profile ID for which this limit counter is used.

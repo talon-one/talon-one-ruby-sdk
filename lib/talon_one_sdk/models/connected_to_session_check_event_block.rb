@@ -14,10 +14,27 @@ require 'date'
 require 'time'
 
 module TalonOne
-  # A variant of `CheckEventBlock` for the `connectedToSession` operator, which checks whether the event has a connected session.
   class ConnectedToSessionCheckEventBlock < ApiModelBase
+    # Unique identifier for this block.
+    attr_accessor :id
+
+    # A block discriminator of type `checkEvent`.
+    attr_accessor :type
+
+    # Semantic labels attached to this block.
+    attr_accessor :tags
+
     # The operator applied to the event. Must be `connectedToSession`.
     attr_accessor :operator
+
+    # The event type to check against. Required for `ofType` and not allowed for `connectedToSession`.
+    attr_accessor :event_type
+
+    # Conditions on the event's attributes. All must pass. A bare `attribute` name refers to an event attribute. Not allowed for `connectedToSession`. In requests, each must be a `checkAttribute` block without `onFailure`.
+    attr_accessor :matchers
+
+    # Promotion blocks evaluated when this block fails or returns false.
+    attr_accessor :on_failure
 
     class EnumAttributeValidator
       attr_reader :datatype
@@ -44,7 +61,13 @@ module TalonOne
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'operator' => :'operator'
+        :'id' => :'id',
+        :'type' => :'type',
+        :'tags' => :'tags',
+        :'operator' => :'operator',
+        :'event_type' => :'eventType',
+        :'matchers' => :'matchers',
+        :'on_failure' => :'onFailure'
       }
     end
 
@@ -61,7 +84,13 @@ module TalonOne
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'operator' => :'String'
+        :'id' => :'String',
+        :'type' => :'String',
+        :'tags' => :'Array<String>',
+        :'operator' => :'String',
+        :'event_type' => :'String',
+        :'matchers' => :'Array<Block>',
+        :'on_failure' => :'Array<Block>'
       }
     end
 
@@ -81,6 +110,13 @@ module TalonOne
       openapi_nullable
     end
 
+    # List of class defined in allOf (OpenAPI v3)
+    def self.openapi_all_of
+      [
+      :'CheckEventBlockBase'
+      ]
+    end
+
     # Initializes the object
     # @param [Hash] attributes Model attributes in the form of hash
     def initialize(attributes = {})
@@ -97,8 +133,42 @@ module TalonOne
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'id')
+        self.id = attributes[:'id']
+      end
+
+      if attributes.key?(:'type')
+        self.type = attributes[:'type']
+      else
+        self.type = nil
+      end
+
+      if attributes.key?(:'tags')
+        if (value = attributes[:'tags']).is_a?(Array)
+          self.tags = value
+        end
+      end
+
       if attributes.key?(:'operator')
         self.operator = attributes[:'operator']
+      else
+        self.operator = nil
+      end
+
+      if attributes.key?(:'event_type')
+        self.event_type = attributes[:'event_type']
+      end
+
+      if attributes.key?(:'matchers')
+        if (value = attributes[:'matchers']).is_a?(Array)
+          self.matchers = value
+        end
+      end
+
+      if attributes.key?(:'on_failure')
+        if (value = attributes[:'on_failure']).is_a?(Array)
+          self.on_failure = value
+        end
       end
     end
 
@@ -107,6 +177,14 @@ module TalonOne
     def list_invalid_properties
       warn '[DEPRECATED] the `list_invalid_properties` method is obsolete'
       invalid_properties = Array.new
+      if @type.nil?
+        invalid_properties.push('invalid value for "type", type cannot be nil.')
+      end
+
+      if @operator.nil?
+        invalid_properties.push('invalid value for "operator", operator cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -114,9 +192,23 @@ module TalonOne
     # @return true if the model is valid
     def valid?
       warn '[DEPRECATED] the `valid?` method is obsolete'
+      return false if @type.nil?
+      type_validator = EnumAttributeValidator.new('String', ["checkEvent"])
+      return false unless type_validator.valid?(@type)
+      return false if @operator.nil?
       operator_validator = EnumAttributeValidator.new('String', ["connectedToSession"])
       return false unless operator_validator.valid?(@operator)
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] type Object to be assigned
+    def type=(type)
+      validator = EnumAttributeValidator.new('String', ["checkEvent"])
+      unless validator.valid?(type)
+        fail ArgumentError, "invalid value for \"type\", must be one of #{validator.allowable_values}."
+      end
+      @type = type
     end
 
     # Custom attribute writer method checking allowed values (enum).
@@ -134,7 +226,13 @@ module TalonOne
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          operator == o.operator
+          id == o.id &&
+          type == o.type &&
+          tags == o.tags &&
+          operator == o.operator &&
+          event_type == o.event_type &&
+          matchers == o.matchers &&
+          on_failure == o.on_failure
     end
 
     # @see the `==` method
@@ -146,7 +244,7 @@ module TalonOne
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [operator].hash
+      [id, type, tags, operator, event_type, matchers, on_failure].hash
     end
 
     # Builds the object from hash

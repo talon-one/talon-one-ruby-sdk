@@ -16,7 +16,7 @@ See our [migration guide](MIGRATION.md).
 Add this to the Gemfile:
 
 ```shell
-gem 'talon_one_sdk', '~> 26.25.1'
+gem 'talon_one_sdk', '~> 26.26.0'
 ```
 
 ### Build a gem
@@ -32,10 +32,10 @@ gem build talon_one_sdk.gemspec
 To install the gem locally:
 
 ```shell
-gem install ./talon_one_sdk-26.25.1.gem
+gem install ./talon_one_sdk-26.26.0.gem
 ```
 
-For development, run `gem install --dev ./talon_one_sdk-26.25.1.gem` to install the development dependencies.
+For development, run `gem install --dev ./talon_one_sdk-26.26.0.gem` to install the development dependencies.
 
 ### RubyGems
 
@@ -803,6 +803,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::ExperimentSegmentInsights](docs/ExperimentSegmentInsights.md)
 - [TalonOne::ExperimentVariant](docs/ExperimentVariant.md)
 - [TalonOne::ExperimentVariantAllocation](docs/ExperimentVariantAllocation.md)
+- [TalonOne::ExperimentVariantConfidence](docs/ExperimentVariantConfidence.md)
 - [TalonOne::ExperimentVariantResult](docs/ExperimentVariantResult.md)
 - [TalonOne::ExperimentVariantResultConfidence](docs/ExperimentVariantResultConfidence.md)
 - [TalonOne::ExperimentVerdict](docs/ExperimentVerdict.md)
@@ -812,6 +813,10 @@ Class | Method | HTTP request | Description
 - [TalonOne::Export](docs/Export.md)
 - [TalonOne::ExportJob](docs/ExportJob.md)
 - [TalonOne::ExportJobDestination](docs/ExportJobDestination.md)
+- [TalonOne::ExportJobDestinationCompression](docs/ExportJobDestinationCompression.md)
+- [TalonOne::ExportJobDestinationFile](docs/ExportJobDestinationFile.md)
+- [TalonOne::ExportJobDestinationGCS](docs/ExportJobDestinationGCS.md)
+- [TalonOne::ExportJobDestinationS3](docs/ExportJobDestinationS3.md)
 - [TalonOne::ExportJobLog](docs/ExportJobLog.md)
 - [TalonOne::ExportJobLogResult](docs/ExportJobLogResult.md)
 - [TalonOne::ExportJobStatus](docs/ExportJobStatus.md)
@@ -925,12 +930,16 @@ Class | Method | HTTP request | Description
 - [TalonOne::IntegrationHubEventRecord](docs/IntegrationHubEventRecord.md)
 - [TalonOne::IntegrationHubEventStatusUpdate](docs/IntegrationHubEventStatusUpdate.md)
 - [TalonOne::IntegrationHubEventType](docs/IntegrationHubEventType.md)
+- [TalonOne::IntegrationHubExpiringPointsJobParams](docs/IntegrationHubExpiringPointsJobParams.md)
 - [TalonOne::IntegrationHubFlow](docs/IntegrationHubFlow.md)
 - [TalonOne::IntegrationHubFlowConfig](docs/IntegrationHubFlowConfig.md)
 - [TalonOne::IntegrationHubFlowConfigResponse](docs/IntegrationHubFlowConfigResponse.md)
 - [TalonOne::IntegrationHubFlowResponse](docs/IntegrationHubFlowResponse.md)
 - [TalonOne::IntegrationHubFlowWithConfig](docs/IntegrationHubFlowWithConfig.md)
 - [TalonOne::IntegrationHubInstance](docs/IntegrationHubInstance.md)
+- [TalonOne::IntegrationHubJobCreated](docs/IntegrationHubJobCreated.md)
+- [TalonOne::IntegrationHubJobParams](docs/IntegrationHubJobParams.md)
+- [TalonOne::IntegrationHubJobStatus](docs/IntegrationHubJobStatus.md)
 - [TalonOne::IntegrationHubPaginatedEventPayload](docs/IntegrationHubPaginatedEventPayload.md)
 - [TalonOne::IntegrationHubPaginatedEventPayloadDataInner](docs/IntegrationHubPaginatedEventPayloadDataInner.md)
 - [TalonOne::IntegrationProfileEntity](docs/IntegrationProfileEntity.md)
@@ -1022,6 +1031,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::LoyaltyProgramTransaction](docs/LoyaltyProgramTransaction.md)
 - [TalonOne::LoyaltySubLedger](docs/LoyaltySubLedger.md)
 - [TalonOne::LoyaltyTier](docs/LoyaltyTier.md)
+- [TalonOne::LoyaltyTransactionReference](docs/LoyaltyTransactionReference.md)
 - [TalonOne::MCPCompleteOAuthSession](docs/MCPCompleteOAuthSession.md)
 - [TalonOne::MCPKey](docs/MCPKey.md)
 - [TalonOne::MCPOAuthClient](docs/MCPOAuthClient.md)
@@ -1097,6 +1107,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::NewExternalInvitation](docs/NewExternalInvitation.md)
 - [TalonOne::NewGiveawaysPool](docs/NewGiveawaysPool.md)
 - [TalonOne::NewIntegrationHubCoupons](docs/NewIntegrationHubCoupons.md)
+- [TalonOne::NewIntegrationHubJob](docs/NewIntegrationHubJob.md)
 - [TalonOne::NewInternalAudience](docs/NewInternalAudience.md)
 - [TalonOne::NewInvitation](docs/NewInvitation.md)
 - [TalonOne::NewInviteEmail](docs/NewInviteEmail.md)
@@ -1400,6 +1411,8 @@ Class | Method | HTTP request | Description
 - [TalonOne::UpdateRole](docs/UpdateRole.md)
 - [TalonOne::UpdateStore](docs/UpdateStore.md)
 - [TalonOne::UpdateSupportRequest](docs/UpdateSupportRequest.md)
+- [TalonOne::UpdateTierBlock](docs/UpdateTierBlock.md)
+- [TalonOne::UpdateTierBlock1Program](docs/UpdateTierBlock1Program.md)
 - [TalonOne::UpdateUser](docs/UpdateUser.md)
 - [TalonOne::UseRewardEffectProps](docs/UseRewardEffectProps.md)
 - [TalonOne::User](docs/User.md)

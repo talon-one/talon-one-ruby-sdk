@@ -47,7 +47,8 @@ module TalonOne
           :'UpdateAttributeValueBlock',
           :'UpdateAudienceMembershipBlock',
           :'UpdateLoyaltyPointsExpiryBlock',
-          :'UpdateLoyaltyProgramMembershipBlock'
+          :'UpdateLoyaltyProgramMembershipBlock',
+          :'UpdateTierBlock'
         ]
       end
 
@@ -86,7 +87,8 @@ module TalonOne
           :'updateAttributeValue' => :'UpdateAttributeValueBlock',
           :'updateAudienceMembership' => :'UpdateAudienceMembershipBlock',
           :'updateLoyaltyPointsExpiry' => :'UpdateLoyaltyPointsExpiryBlock',
-          :'updateLoyaltyProgramMembership' => :'UpdateLoyaltyProgramMembershipBlock'
+          :'updateLoyaltyProgramMembership' => :'UpdateLoyaltyProgramMembershipBlock',
+          :'updateTier' => :'UpdateTierBlock'
         }
       end
 
