@@ -64,7 +64,7 @@ module TalonOne
     # The evaluation mode of the evaluation group. For more information, see [Managing campaign evaluation](https://docs.talon.one/docs/product/applications/managing-campaign-evaluation).
     attr_accessor :evaluation_group_mode
 
-    # The limitable action of the budget limit that was reached.
+    # The limitable action of the budget limit that was reached. For example: - `setDiscount` - `setDiscountEffect` - `createCoupon` - `redeemCoupon` - `createReferral` - `redeemReferral` - `createLoyaltyPoints` - `createLoyaltyPointsEffect` - `redeemLoyaltyPoints` - `redeemLoyaltyPointsEffect` - `awardGiveaway` - `customEffect` - `callApi` - `addFreeItemEffect` 
     attr_accessor :budget_action
 
     # The configured budget limit that was reached.

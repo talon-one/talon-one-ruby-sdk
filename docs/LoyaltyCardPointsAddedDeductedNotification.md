@@ -23,6 +23,7 @@
 | **created** | **Time** | The timestamp when the loyalty transaction occurred. | [optional] |
 | **awaits_activation** | **Boolean** | Indicates whether the points have an action-based start date. This property is returned only for point transactions with an action-based start date. | [optional] |
 | **validity_duration** | **String** | The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which &#x60;AwaitsActivation&#x60; is &#x60;true&#x60; and &#x60;ExpiryDate&#x60; is not set.  | [optional] |
+| **reference_transactions** | [**Array&lt;LoyaltyTransactionReference&gt;**](LoyaltyTransactionReference.md) | The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions.  | [optional] |
 
 ## Example
 
@@ -48,7 +49,8 @@ instance = TalonOne::LoyaltyCardPointsAddedDeductedNotification.new(
   transaction_uuid: null,
   created: 2023-01-24T14:15:22Z,
   awaits_activation: false,
-  validity_duration: 30D
+  validity_duration: 30D,
+  reference_transactions: null
 )
 ```
 

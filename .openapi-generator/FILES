@@ -395,6 +395,7 @@ docs/ExperimentSegmentInsightVariant.md
 docs/ExperimentSegmentInsights.md
 docs/ExperimentVariant.md
 docs/ExperimentVariantAllocation.md
+docs/ExperimentVariantConfidence.md
 docs/ExperimentVariantResult.md
 docs/ExperimentVariantResultConfidence.md
 docs/ExperimentVerdict.md
@@ -404,6 +405,10 @@ docs/ExpiringPointsData.md
 docs/Export.md
 docs/ExportJob.md
 docs/ExportJobDestination.md
+docs/ExportJobDestinationCompression.md
+docs/ExportJobDestinationFile.md
+docs/ExportJobDestinationGCS.md
+docs/ExportJobDestinationS3.md
 docs/ExportJobLog.md
 docs/ExportJobLogResult.md
 docs/ExportJobStatus.md
@@ -518,12 +523,16 @@ docs/IntegrationHubEventPayloadLoyaltyProfileBasedTierUpgradeNotification.md
 docs/IntegrationHubEventRecord.md
 docs/IntegrationHubEventStatusUpdate.md
 docs/IntegrationHubEventType.md
+docs/IntegrationHubExpiringPointsJobParams.md
 docs/IntegrationHubFlow.md
 docs/IntegrationHubFlowConfig.md
 docs/IntegrationHubFlowConfigResponse.md
 docs/IntegrationHubFlowResponse.md
 docs/IntegrationHubFlowWithConfig.md
 docs/IntegrationHubInstance.md
+docs/IntegrationHubJobCreated.md
+docs/IntegrationHubJobParams.md
+docs/IntegrationHubJobStatus.md
 docs/IntegrationHubPaginatedEventPayload.md
 docs/IntegrationHubPaginatedEventPayloadDataInner.md
 docs/IntegrationProfileEntity.md
@@ -615,6 +624,7 @@ docs/LoyaltyProgramLedgers.md
 docs/LoyaltyProgramTransaction.md
 docs/LoyaltySubLedger.md
 docs/LoyaltyTier.md
+docs/LoyaltyTransactionReference.md
 docs/MCPCompleteOAuthSession.md
 docs/MCPKey.md
 docs/MCPOAuthClient.md
@@ -691,6 +701,7 @@ docs/NewExportJob.md
 docs/NewExternalInvitation.md
 docs/NewGiveawaysPool.md
 docs/NewIntegrationHubCoupons.md
+docs/NewIntegrationHubJob.md
 docs/NewInternalAudience.md
 docs/NewInvitation.md
 docs/NewInviteEmail.md
@@ -994,6 +1005,8 @@ docs/UpdateRiskNotification.md
 docs/UpdateRole.md
 docs/UpdateStore.md
 docs/UpdateSupportRequest.md
+docs/UpdateTierBlock.md
+docs/UpdateTierBlock1Program.md
 docs/UpdateUser.md
 docs/UseRewardEffectProps.md
 docs/User.md
@@ -1402,6 +1415,7 @@ lib/talon_one_sdk/models/experiment_segment_insight_variant.rb
 lib/talon_one_sdk/models/experiment_segment_insights.rb
 lib/talon_one_sdk/models/experiment_variant.rb
 lib/talon_one_sdk/models/experiment_variant_allocation.rb
+lib/talon_one_sdk/models/experiment_variant_confidence.rb
 lib/talon_one_sdk/models/experiment_variant_result.rb
 lib/talon_one_sdk/models/experiment_variant_result_confidence.rb
 lib/talon_one_sdk/models/experiment_verdict.rb
@@ -1411,6 +1425,10 @@ lib/talon_one_sdk/models/expiring_points_data.rb
 lib/talon_one_sdk/models/export.rb
 lib/talon_one_sdk/models/export_job.rb
 lib/talon_one_sdk/models/export_job_destination.rb
+lib/talon_one_sdk/models/export_job_destination_compression.rb
+lib/talon_one_sdk/models/export_job_destination_file.rb
+lib/talon_one_sdk/models/export_job_destination_gcs.rb
+lib/talon_one_sdk/models/export_job_destination_s3.rb
 lib/talon_one_sdk/models/export_job_log.rb
 lib/talon_one_sdk/models/export_job_log_result.rb
 lib/talon_one_sdk/models/export_job_status.rb
@@ -1524,12 +1542,16 @@ lib/talon_one_sdk/models/integration_hub_event_payload_loyalty_profile_based_tie
 lib/talon_one_sdk/models/integration_hub_event_record.rb
 lib/talon_one_sdk/models/integration_hub_event_status_update.rb
 lib/talon_one_sdk/models/integration_hub_event_type.rb
+lib/talon_one_sdk/models/integration_hub_expiring_points_job_params.rb
 lib/talon_one_sdk/models/integration_hub_flow.rb
 lib/talon_one_sdk/models/integration_hub_flow_config.rb
 lib/talon_one_sdk/models/integration_hub_flow_config_response.rb
 lib/talon_one_sdk/models/integration_hub_flow_response.rb
 lib/talon_one_sdk/models/integration_hub_flow_with_config.rb
 lib/talon_one_sdk/models/integration_hub_instance.rb
+lib/talon_one_sdk/models/integration_hub_job_created.rb
+lib/talon_one_sdk/models/integration_hub_job_params.rb
+lib/talon_one_sdk/models/integration_hub_job_status.rb
 lib/talon_one_sdk/models/integration_hub_paginated_event_payload.rb
 lib/talon_one_sdk/models/integration_hub_paginated_event_payload_data_inner.rb
 lib/talon_one_sdk/models/integration_profile_entity.rb
@@ -1621,6 +1643,7 @@ lib/talon_one_sdk/models/loyalty_program_ledgers.rb
 lib/talon_one_sdk/models/loyalty_program_transaction.rb
 lib/talon_one_sdk/models/loyalty_sub_ledger.rb
 lib/talon_one_sdk/models/loyalty_tier.rb
+lib/talon_one_sdk/models/loyalty_transaction_reference.rb
 lib/talon_one_sdk/models/management_key.rb
 lib/talon_one_sdk/models/manager_config.rb
 lib/talon_one_sdk/models/map_selector_step.rb
@@ -1696,6 +1719,7 @@ lib/talon_one_sdk/models/new_export_job.rb
 lib/talon_one_sdk/models/new_external_invitation.rb
 lib/talon_one_sdk/models/new_giveaways_pool.rb
 lib/talon_one_sdk/models/new_integration_hub_coupons.rb
+lib/talon_one_sdk/models/new_integration_hub_job.rb
 lib/talon_one_sdk/models/new_internal_audience.rb
 lib/talon_one_sdk/models/new_invitation.rb
 lib/talon_one_sdk/models/new_invite_email.rb
@@ -1999,6 +2023,8 @@ lib/talon_one_sdk/models/update_risk_notification.rb
 lib/talon_one_sdk/models/update_role.rb
 lib/talon_one_sdk/models/update_store.rb
 lib/talon_one_sdk/models/update_support_request.rb
+lib/talon_one_sdk/models/update_tier_block.rb
+lib/talon_one_sdk/models/update_tier_block1_program.rb
 lib/talon_one_sdk/models/update_user.rb
 lib/talon_one_sdk/models/use_reward_effect_props.rb
 lib/talon_one_sdk/models/user.rb
@@ -2401,6 +2427,7 @@ spec/models/experiment_segment_insight_variant_spec.rb
 spec/models/experiment_segment_insights_spec.rb
 spec/models/experiment_spec.rb
 spec/models/experiment_variant_allocation_spec.rb
+spec/models/experiment_variant_confidence_spec.rb
 spec/models/experiment_variant_result_confidence_spec.rb
 spec/models/experiment_variant_result_spec.rb
 spec/models/experiment_variant_spec.rb
@@ -2408,6 +2435,10 @@ spec/models/experiment_verdict_response_spec.rb
 spec/models/experiment_verdict_spec.rb
 spec/models/expiring_card_points_data_spec.rb
 spec/models/expiring_points_data_spec.rb
+spec/models/export_job_destination_compression_spec.rb
+spec/models/export_job_destination_file_spec.rb
+spec/models/export_job_destination_gcs_spec.rb
+spec/models/export_job_destination_s3_spec.rb
 spec/models/export_job_destination_spec.rb
 spec/models/export_job_log_result_spec.rb
 spec/models/export_job_log_spec.rb
@@ -2524,12 +2555,16 @@ spec/models/integration_hub_event_payload_loyalty_profile_based_tier_upgrade_not
 spec/models/integration_hub_event_record_spec.rb
 spec/models/integration_hub_event_status_update_spec.rb
 spec/models/integration_hub_event_type_spec.rb
+spec/models/integration_hub_expiring_points_job_params_spec.rb
 spec/models/integration_hub_flow_config_response_spec.rb
 spec/models/integration_hub_flow_config_spec.rb
 spec/models/integration_hub_flow_response_spec.rb
 spec/models/integration_hub_flow_spec.rb
 spec/models/integration_hub_flow_with_config_spec.rb
 spec/models/integration_hub_instance_spec.rb
+spec/models/integration_hub_job_created_spec.rb
+spec/models/integration_hub_job_params_spec.rb
+spec/models/integration_hub_job_status_spec.rb
 spec/models/integration_hub_paginated_event_payload_data_inner_spec.rb
 spec/models/integration_hub_paginated_event_payload_spec.rb
 spec/models/integration_profile_entity_spec.rb
@@ -2621,6 +2656,7 @@ spec/models/loyalty_program_transaction_spec.rb
 spec/models/loyalty_spec.rb
 spec/models/loyalty_sub_ledger_spec.rb
 spec/models/loyalty_tier_spec.rb
+spec/models/loyalty_transaction_reference_spec.rb
 spec/models/management_key_spec.rb
 spec/models/manager_config_spec.rb
 spec/models/map_selector_step_spec.rb
@@ -2696,6 +2732,7 @@ spec/models/new_export_job_spec.rb
 spec/models/new_external_invitation_spec.rb
 spec/models/new_giveaways_pool_spec.rb
 spec/models/new_integration_hub_coupons_spec.rb
+spec/models/new_integration_hub_job_spec.rb
 spec/models/new_internal_audience_spec.rb
 spec/models/new_invitation_spec.rb
 spec/models/new_invite_email_spec.rb
@@ -2999,6 +3036,8 @@ spec/models/update_risk_notification_spec.rb
 spec/models/update_role_spec.rb
 spec/models/update_store_spec.rb
 spec/models/update_support_request_spec.rb
+spec/models/update_tier_block1_program_spec.rb
+spec/models/update_tier_block_spec.rb
 spec/models/update_user_spec.rb
 spec/models/use_reward_effect_props_spec.rb
 spec/models/user_entity_spec.rb

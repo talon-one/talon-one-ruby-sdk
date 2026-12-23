@@ -66,6 +66,12 @@ module TalonOne
     # The duration for which the points remain active, relative to the activation date.  **Note**: This only applies to points for which `AwaitsActivation` is `true` and `ExpiryDate` is not set. 
     attr_accessor :validity_duration
 
+    # The addition transactions from which points were subtracted in the points  deduction, in the order that the transactions were used. This property is  returned only for deductions. 
+    attr_accessor :reference_transactions
+
+    # The number of deducted points that exceeded the active points balance  and were recorded as negative points. This property is returned only when  negative points are enabled and the deduction created negative points. 
+    attr_accessor :negative_amount
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -107,7 +113,9 @@ module TalonOne
         :'transaction_uuid' => :'TransactionUUID',
         :'created' => :'Created',
         :'awaits_activation' => :'AwaitsActivation',
-        :'validity_duration' => :'ValidityDuration'
+        :'validity_duration' => :'ValidityDuration',
+        :'reference_transactions' => :'ReferenceTransactions',
+        :'negative_amount' => :'NegativeAmount'
       }
     end
 
@@ -140,7 +148,9 @@ module TalonOne
         :'transaction_uuid' => :'String',
         :'created' => :'Time',
         :'awaits_activation' => :'Boolean',
-        :'validity_duration' => :'String'
+        :'validity_duration' => :'String',
+        :'reference_transactions' => :'Array<LoyaltyTransactionReference>',
+        :'negative_amount' => :'Float'
       }
     end
 
@@ -266,6 +276,16 @@ module TalonOne
 
       if attributes.key?(:'validity_duration')
         self.validity_duration = attributes[:'validity_duration']
+      end
+
+      if attributes.key?(:'reference_transactions')
+        if (value = attributes[:'reference_transactions']).is_a?(Array)
+          self.reference_transactions = value
+        end
+      end
+
+      if attributes.key?(:'negative_amount')
+        self.negative_amount = attributes[:'negative_amount']
       end
     end
 
@@ -500,7 +520,9 @@ module TalonOne
           transaction_uuid == o.transaction_uuid &&
           created == o.created &&
           awaits_activation == o.awaits_activation &&
-          validity_duration == o.validity_duration
+          validity_duration == o.validity_duration &&
+          reference_transactions == o.reference_transactions &&
+          negative_amount == o.negative_amount
     end
 
     # @see the `==` method
@@ -512,7 +534,7 @@ module TalonOne
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [employee_name, loyalty_program_id, notification_type, profile_integration_id, session_integration_id, subledger_id, type_of_change, user_id, amount, expiry_date, operation, reason, start_date, transaction_uuid, created, awaits_activation, validity_duration].hash
+      [employee_name, loyalty_program_id, notification_type, profile_integration_id, session_integration_id, subledger_id, type_of_change, user_id, amount, expiry_date, operation, reason, start_date, transaction_uuid, created, awaits_activation, validity_duration, reference_transactions, negative_amount].hash
     end
 
     # Builds the object from hash

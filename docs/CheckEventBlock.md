@@ -14,8 +14,8 @@ require 'talon_one_sdk'
 TalonOne::CheckEventBlock.openapi_one_of
 # =>
 # [
-#   :'CheckEventBlockBase',
-#   :'Object'
+#   :'ConnectedToSessionCheckEventBlock',
+#   :'OfTypeCheckEventBlock'
 # ]
 ```
 
@@ -59,7 +59,7 @@ Find the appropriate object from the `openapi_one_of` list and casts the data in
 require 'talon_one_sdk'
 
 TalonOne::CheckEventBlock.build(data)
-# => #<CheckEventBlockBase:0x00007fdd4aab02a0>
+# => #<ConnectedToSessionCheckEventBlock:0x00007fdd4aab02a0>
 
 TalonOne::CheckEventBlock.build(data_that_doesnt_match)
 # => nil
@@ -73,7 +73,7 @@ TalonOne::CheckEventBlock.build(data_that_doesnt_match)
 
 #### Return type
 
-- `CheckEventBlockBase`
-- `Object`
+- `ConnectedToSessionCheckEventBlock`
+- `OfTypeCheckEventBlock`
 - `nil` (if no type matches)
 

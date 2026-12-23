@@ -41,7 +41,8 @@ TalonOne::Block.openapi_one_of
 #   :'UpdateAttributeValueBlock',
 #   :'UpdateAudienceMembershipBlock',
 #   :'UpdateLoyaltyPointsExpiryBlock',
-#   :'UpdateLoyaltyProgramMembershipBlock'
+#   :'UpdateLoyaltyProgramMembershipBlock',
+#   :'UpdateTierBlock'
 # ]
 ```
 
@@ -97,7 +98,8 @@ TalonOne::Block.openapi_discriminator_mapping
 #   :'updateAttributeValue' => :'UpdateAttributeValueBlock',
 #   :'updateAudienceMembership' => :'UpdateAudienceMembershipBlock',
 #   :'updateLoyaltyPointsExpiry' => :'UpdateLoyaltyPointsExpiryBlock',
-#   :'updateLoyaltyProgramMembership' => :'UpdateLoyaltyProgramMembershipBlock'
+#   :'updateLoyaltyProgramMembership' => :'UpdateLoyaltyProgramMembershipBlock',
+#   :'updateTier' => :'UpdateTierBlock'
 # }
 ```
 
@@ -153,5 +155,6 @@ TalonOne::Block.build(data_that_doesnt_match)
 - `UpdateAudienceMembershipBlock`
 - `UpdateLoyaltyPointsExpiryBlock`
 - `UpdateLoyaltyProgramMembershipBlock`
+- `UpdateTierBlock`
 - `nil` (if no type matches)
 
