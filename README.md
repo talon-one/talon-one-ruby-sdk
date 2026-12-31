@@ -16,7 +16,7 @@ See our [migration guide](MIGRATION.md).
 Add this to the Gemfile:
 
 ```shell
-gem 'talon_one_sdk', '~> 26.26.0'
+gem 'talon_one_sdk', '~> 99.99.99'
 ```
 
 ### Build a gem
@@ -32,10 +32,10 @@ gem build talon_one_sdk.gemspec
 To install the gem locally:
 
 ```shell
-gem install ./talon_one_sdk-26.26.0.gem
+gem install ./talon_one_sdk-99.99.99.gem
 ```
 
-For development, run `gem install --dev ./talon_one_sdk-26.26.0.gem` to install the development dependencies.
+For development, run `gem install --dev ./talon_one_sdk-99.99.99.gem` to install the development dependencies.
 
 ### RubyGems
 
@@ -490,6 +490,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::ApplicationSession](docs/ApplicationSession.md)
 - [TalonOne::ApplicationSessionEntity](docs/ApplicationSessionEntity.md)
 - [TalonOne::ApplicationStoreEntity](docs/ApplicationStoreEntity.md)
+- [TalonOne::ArchiveDigitalPassTemplateResponse](docs/ArchiveDigitalPassTemplateResponse.md)
 - [TalonOne::AsyncCouponCreationResponse](docs/AsyncCouponCreationResponse.md)
 - [TalonOne::AsyncCouponDeletionJobResponse](docs/AsyncCouponDeletionJobResponse.md)
 - [TalonOne::AsyncCouponsCreatedNotification](docs/AsyncCouponsCreatedNotification.md)
@@ -712,6 +713,8 @@ Class | Method | HTTP request | Description
 - [TalonOne::DeleteLoyaltyTransactionsRequest](docs/DeleteLoyaltyTransactionsRequest.md)
 - [TalonOne::DeleteUserRequest](docs/DeleteUserRequest.md)
 - [TalonOne::DigitalPass](docs/DigitalPass.md)
+- [TalonOne::DigitalPassTemplate](docs/DigitalPassTemplate.md)
+- [TalonOne::DigitalPassTemplateId](docs/DigitalPassTemplateId.md)
 - [TalonOne::DiscardRisksRequest](docs/DiscardRisksRequest.md)
 - [TalonOne::Effect](docs/Effect.md)
 - [TalonOne::EffectAcceptCoupon](docs/EffectAcceptCoupon.md)
@@ -938,8 +941,20 @@ Class | Method | HTTP request | Description
 - [TalonOne::IntegrationHubFlowWithConfig](docs/IntegrationHubFlowWithConfig.md)
 - [TalonOne::IntegrationHubInstance](docs/IntegrationHubInstance.md)
 - [TalonOne::IntegrationHubJobCreated](docs/IntegrationHubJobCreated.md)
-- [TalonOne::IntegrationHubJobParams](docs/IntegrationHubJobParams.md)
 - [TalonOne::IntegrationHubJobStatus](docs/IntegrationHubJobStatus.md)
+- [TalonOne::IntegrationHubMarketplaceConfigPage](docs/IntegrationHubMarketplaceConfigPage.md)
+- [TalonOne::IntegrationHubMarketplaceConfigPageElement](docs/IntegrationHubMarketplaceConfigPageElement.md)
+- [TalonOne::IntegrationHubMarketplaceConfigVariable](docs/IntegrationHubMarketplaceConfigVariable.md)
+- [TalonOne::IntegrationHubMarketplaceConfigVariableValue](docs/IntegrationHubMarketplaceConfigVariableValue.md)
+- [TalonOne::IntegrationHubMarketplaceConfiguration](docs/IntegrationHubMarketplaceConfiguration.md)
+- [TalonOne::IntegrationHubMarketplaceConnection](docs/IntegrationHubMarketplaceConnection.md)
+- [TalonOne::IntegrationHubMarketplaceConnectionInput](docs/IntegrationHubMarketplaceConnectionInput.md)
+- [TalonOne::IntegrationHubMarketplaceConnectionStatus](docs/IntegrationHubMarketplaceConnectionStatus.md)
+- [TalonOne::IntegrationHubMarketplaceContent](docs/IntegrationHubMarketplaceContent.md)
+- [TalonOne::IntegrationHubMarketplaceCustomerConnection](docs/IntegrationHubMarketplaceCustomerConnection.md)
+- [TalonOne::IntegrationHubMarketplaceInput](docs/IntegrationHubMarketplaceInput.md)
+- [TalonOne::IntegrationHubMarketplaceInstance](docs/IntegrationHubMarketplaceInstance.md)
+- [TalonOne::IntegrationHubMarketplaceIntegration](docs/IntegrationHubMarketplaceIntegration.md)
 - [TalonOne::IntegrationHubPaginatedEventPayload](docs/IntegrationHubPaginatedEventPayload.md)
 - [TalonOne::IntegrationHubPaginatedEventPayloadDataInner](docs/IntegrationHubPaginatedEventPayloadDataInner.md)
 - [TalonOne::IntegrationProfileEntity](docs/IntegrationProfileEntity.md)
@@ -1096,6 +1111,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::NewCustomerSession](docs/NewCustomerSession.md)
 - [TalonOne::NewCustomerSessionV2](docs/NewCustomerSessionV2.md)
 - [TalonOne::NewDigitalPass](docs/NewDigitalPass.md)
+- [TalonOne::NewDigitalPassTemplate](docs/NewDigitalPassTemplate.md)
 - [TalonOne::NewEvent](docs/NewEvent.md)
 - [TalonOne::NewEventType](docs/NewEventType.md)
 - [TalonOne::NewEventV3Entity](docs/NewEventV3Entity.md)
@@ -1108,6 +1124,8 @@ Class | Method | HTTP request | Description
 - [TalonOne::NewGiveawaysPool](docs/NewGiveawaysPool.md)
 - [TalonOne::NewIntegrationHubCoupons](docs/NewIntegrationHubCoupons.md)
 - [TalonOne::NewIntegrationHubJob](docs/NewIntegrationHubJob.md)
+- [TalonOne::NewIntegrationHubMarketplaceCustomerConnection](docs/NewIntegrationHubMarketplaceCustomerConnection.md)
+- [TalonOne::NewIntegrationHubMarketplaceInstance](docs/NewIntegrationHubMarketplaceInstance.md)
 - [TalonOne::NewInternalAudience](docs/NewInternalAudience.md)
 - [TalonOne::NewInvitation](docs/NewInvitation.md)
 - [TalonOne::NewInviteEmail](docs/NewInviteEmail.md)
@@ -1243,6 +1261,7 @@ Class | Method | HTTP request | Description
 - [TalonOne::RiskCriticalityUpdate](docs/RiskCriticalityUpdate.md)
 - [TalonOne::RiskDetail](docs/RiskDetail.md)
 - [TalonOne::RiskNotification](docs/RiskNotification.md)
+- [TalonOne::RisksConfig](docs/RisksConfig.md)
 - [TalonOne::Role](docs/Role.md)
 - [TalonOne::RoleAssign](docs/RoleAssign.md)
 - [TalonOne::RoleMembership](docs/RoleMembership.md)
@@ -1389,12 +1408,14 @@ Class | Method | HTTP request | Description
 - [TalonOne::UpdateCustomEffect](docs/UpdateCustomEffect.md)
 - [TalonOne::UpdateCustomerProfileV2409Response](docs/UpdateCustomerProfileV2409Response.md)
 - [TalonOne::UpdateCustomerSessionV2409Response](docs/UpdateCustomerSessionV2409Response.md)
+- [TalonOne::UpdateDigitalPassTemplate](docs/UpdateDigitalPassTemplate.md)
 - [TalonOne::UpdateExperiment](docs/UpdateExperiment.md)
 - [TalonOne::UpdateExperimentBlueprint](docs/UpdateExperimentBlueprint.md)
 - [TalonOne::UpdateExperimentVariant](docs/UpdateExperimentVariant.md)
 - [TalonOne::UpdateExperimentVariantArray](docs/UpdateExperimentVariantArray.md)
 - [TalonOne::UpdateExperimentVariantName](docs/UpdateExperimentVariantName.md)
 - [TalonOne::UpdateExportJob](docs/UpdateExportJob.md)
+- [TalonOne::UpdateIntegrationHubMarketplaceConfiguration](docs/UpdateIntegrationHubMarketplaceConfiguration.md)
 - [TalonOne::UpdateLoyaltyCard](docs/UpdateLoyaltyCard.md)
 - [TalonOne::UpdateLoyaltyCardRequest](docs/UpdateLoyaltyCardRequest.md)
 - [TalonOne::UpdateLoyaltyPointsExpiryBlock](docs/UpdateLoyaltyPointsExpiryBlock.md)
